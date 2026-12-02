@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0B">
+<title>PSOE · Programa de Salud, Organización y Ejercicio</title>
+<meta name="description" content="PSOE: crea tu perfil, elige tu meta, entrena con guía y sigue tu plan de alimentación.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0B;--s:#161719;--line:#2B2D32;--ink:#F4F4F5;--mut:#A1A1AA;--vio:#A794FF;--amb:#FFB020;--teal:#2DD4BF}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:rgba(10,10,11,.94);border-bottom:2px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+#mb{font-size:1.4rem;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--s);color:var(--ink);cursor:pointer}
+.brand{font:800 2rem/1 "Barlow Condensed",Impact,sans-serif;color:var(--amb);letter-spacing:.05em;flex:1}
+.pill{display:inline-block;background:var(--amb);color:#0A0A0B;border-radius:8px;padding:3px 10px;font-weight:600;font-size:.9rem;margin-left:6px}
+main{max-width:640px;margin:0 auto;padding:26px 18px 60px}
+h2{font:800 2.7rem/1 "Barlow Condensed",Impact,sans-serif;margin:0 0 8px}
+h3{font:700 1.45rem/1.1 "Barlow Condensed",Impact,sans-serif;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 24px}
+.card{background:var(--s);border:2px solid var(--line);border-radius:16px;padding:18px;margin-bottom:20px}
+.card p{margin:0;color:var(--mut)}
+.btn{font:700 1.05rem Barlow,sans-serif;background:var(--amb);color:#0A0A0B;border:none;border-radius:12px;box-shadow:3px 3px 0 var(--vio);padding:13px 18px;width:100%;margin-top:14px;cursor:pointer}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--vio)}
+.ghost{background:var(--s);color:var(--ink);border:2px solid var(--line);box-shadow:none;margin-top:0;width:auto;flex:1;padding:10px 6px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:14px}
+.chips button{font:600 1rem Barlow,sans-serif;white-space:nowrap;border:2px solid var(--line);background:var(--s);color:var(--ink);padding:7px 15px;border-radius:99px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--amb);border-color:var(--amb);color:#0A0A0B}
+.goal{display:block;width:100%;text-align:left;font:inherit;color:#0A0A0B;border:3px solid transparent;border-radius:16px;padding:16px 18px;margin-bottom:14px;cursor:pointer}
+.goal b{font:800 1.7rem/1.1 "Barlow Condensed",Impact,sans-serif;display:block}
+.goal[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px var(--bg),0 0 0 6px #fff}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.tiles .goal{margin:0;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.tiles .goal span{font-size:2rem;line-height:1}
+.tip{display:flex;gap:10px;margin:10px 0}
+.tip i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--amb);margin-top:8px}
+.figbox{background:#0E0F11;border:2px solid var(--line);border-radius:12px;color:var(--amb);display:flex;justify-content:center;padding:4px;margin-bottom:12px}
+.figbox svg{height:130px;width:auto}
+.figbox.big svg{height:220px}
+.tag{display:inline-block;background:rgba(167,148,255,.16);color:var(--vio);border-radius:8px;padding:0 9px;font-weight:600;font-size:.85rem;margin-bottom:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stats div{background:var(--s);border:2px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.stats b{display:block;font:800 2rem/1 "Barlow Condensed",Impact,sans-serif;color:var(--amb)}
+.stats span{font-size:.82rem;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:10px}
+.week span{font-size:.85rem;color:var(--mut)}
+.week i{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:2px solid var(--line);font-style:normal;margin-top:4px;font-weight:700}
+.week .d i{background:var(--amb);border-color:var(--amb);color:#0A0A0B}
+.week .t i{border-color:var(--vio)}
+.glasses{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.glasses button{width:34px;height:44px;border-radius:4px 4px 12px 12px;border:2px solid var(--teal);background:transparent;cursor:pointer}
+.glasses button[aria-pressed=true]{background:var(--teal)}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+td{padding:9px 2px;text-align:center}
+td:first-child{text-align:left}
+td input{width:22px;height:22px;accent-color:var(--amb)}
+label{display:block;font-weight:600;margin:0 0 4px}
+input[type=number],input[type=text]{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:#0E0F11;color:var(--ink);margin-bottom:14px}
+.note{font-size:.85rem;color:var(--mut)}
+.err{color:#FF8A8A;min-height:1.4em;margin:10px 0 0}
+.link{font:inherit;background:none;border:none;color:var(--mut);text-decoration:underline;cursor:pointer;padding:0;margin-top:10px}
+.meal{border-top:1px solid var(--line);padding:12px 0}
+.meal:first-of-type{border-top:none}
+.meal h3{display:flex;justify-content:space-between;color:var(--amb)}
+.meal h3 span{font:600 .95rem Barlow,sans-serif;color:var(--mut)}
+.meal li{margin:2px 0;color:var(--ink)}
+.meal ul{margin:6px 0 0;padding-left:20px}
+#bk{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:29}
+#dr{position:fixed;top:0;bottom:0;left:0;width:80%;max-width:320px;background:#101113;border-right:2px solid var(--line);z-index:30;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility .25s;overflow-y:auto}
+#dr.open{transform:none;visibility:visible}
+#dr .brand{display:block;margin-bottom:18px}
+#dr button{display:flex;align-items:center;gap:14px;width:100%;font:700 1.5rem "Barlow Condensed",Impact,sans-serif;color:var(--ink);background:none;border:none;border-radius:12px;padding:12px;cursor:pointer;text-align:left}
+#dr button span{font-size:1.4rem}
+#dr button[aria-current=page]{background:var(--amb);color:#0A0A0B}
+#ov,#ob{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;justify-content:center;padding:24px 20px;overflow:auto}
+#ov{align-items:center;z-index:50}
+.gbox{width:100%;max-width:460px;text-align:center}
+.clock{font:800 6rem/1 "Barlow Condensed",Impact,sans-serif;color:var(--amb);margin:6px 0}
+.row{display:flex;gap:10px;margin-top:18px}
+select{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:#0E0F11;color:var(--ink);margin-bottom:14px}
+.pos{color:var(--teal);font-weight:600}.neg{color:#FF8A8A;font-weight:600}.stats b.neg{color:#FF8A8A}
+.mv{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.bar{height:10px;background:#0E0F11;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--amb)}
+.cn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.cn b{font:800 1.8rem/1 "Barlow Condensed",Impact,sans-serif;color:var(--amb)}
+.btns{display:flex;gap:6px}.btns button{font:600 .95rem Barlow,sans-serif;background:var(--s);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:7px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<header><button id="mb" data-a="menu" aria-label="Abrir menú">☰</button><span class="brand">PSOE</span><span><span class="pill" id="lvl"></span><span class="pill" id="stk"></span></span></header>
+<main>
+<section id="v-inicio"></section><section id="v-ejercicios" hidden></section><section id="v-rutinas" hidden></section>
+<section id="v-comidas" hidden></section><section id="v-progreso" hidden></section><section id="v-perfil" hidden></section>
+</main>
+<div id="bk" data-a="menu" hidden></div>
+<aside id="dr" aria-label="Menú"></aside>
+<div id="ob" hidden></div>
+<div id="ov" hidden></div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S=ld("psoe4",{reg:false,name:"",goal:"",log:[],water:{},habits:{},count:0});
+function save(){sv("psoe4",S)}
+function key(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function streak(){var n=0,d=new Date();if(S.log.indexOf(key(d))<0)d.setDate(d.getDate()-1);while(S.log.indexOf(key(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
+function level(){var c=S.count||0;return c<5?"Aprendiz":c<15?"Constante":"Atleta"}
+function hdr(){$("lvl").textContent=level();$("stk").textContent="🔥 "+streak()}
+
+// poses: h cabeza, n cuello, p cadera, a/b codo y mano 1, c/d codo y mano 2, k/l rodilla y pie 1, m/o rodilla y pie 2
+var KEYS="hnpabcdklmo".split(""),BASE="h=60,14 n=60,22 p=60,52 a=53,38 b=50,52 c=67,38 d=70,52 k=57,71 l=56,90 m=63,71 o=64,90";
+function mk(s){var o={};(BASE+" "+s).trim().split(/\s+/).forEach(function(t){var q=t.split("=");o[q[0]]=q[1].split(",").map(Number)});return KEYS.map(function(k){return o[k]})}
+var PS={st:"",
+sq:"h=66,32 n=62,40 p=46,62 a=74,42 b=86,44 c=74,44 d=86,46 k=66,68 l=56,90 m=68,68 o=66,90",
+rc:"a=55,12 b=52,2 c=65,12 d=68,2",
+lg:"h=60,24 n=60,32 p=60,62 a=54,46 b=52,58 c=66,46 d=68,58 k=82,66 l=84,90 m=40,80 o=30,90",
+op:"a=46,20 b=34,8 c=74,20 d=86,8 k=48,70 l=36,90 m=72,70 o=84,90",
+up:"h=20,40 n=28,46 p=66,60 a=28,66 b=28,86 c=31,66 d=31,86 k=83,72 l=100,86 m=84,73 o=102,86",
+dn:"h=22,64 n=30,68 p=66,74 a=42,74 b=28,86 c=44,75 d=31,86 k=83,80 l=100,86 m=84,81 o=102,86",
+uk:"h=20,42 n=28,48 p=60,64 a=28,68 b=28,86 c=31,68 d=31,86 k=80,84 l=96,72 m=81,85 o=97,73",
+dk:"h=22,66 n=30,70 p=60,78 a=42,76 b=28,86 c=44,77 d=31,86 k=80,86 l=96,76 m=81,87 o=97,77",
+pl:"h=20,56 n=28,62 p=66,70 a=28,84 b=44,86 c=31,84 d=47,86 k=83,78 l=100,86 m=84,79 o=102,86",
+p2:"h=20,54 n=28,60 p=66,66 a=28,82 b=44,86 c=31,82 d=47,86 k=83,76 l=100,86 m=84,77 o=102,86",
+li:"h=14,84 n=24,82 p=60,84 a=36,84 b=48,86 c=38,84 d=50,86 k=80,66 l=92,86 m=82,66 o=94,86",
+bg:"h=14,84 n=24,82 p=60,60 a=36,84 b=48,86 c=38,84 d=50,86 k=80,64 l=92,86 m=82,64 o=94,86",
+gd:"h=14,84 n=24,82 p=60,84 a=36,84 b=48,86 c=38,84 d=50,86 k=80,84 l=100,86 m=80,85 o=100,87",
+gu:"h=14,84 n=24,82 p=60,84 a=36,84 b=48,86 c=38,84 d=50,86 k=60,64 l=60,44 m=62,64 o=62,44",
+sa:"h=22,82 n=30,84 p=60,86 a=18,86 b=6,86 c=18,87 d=6,87 k=80,87 l=100,87 m=80,88 o=100,88",
+sb:"h=22,74 n=30,78 p=60,84 a=18,76 b=6,76 c=18,77 d=6,77 k=80,80 l=100,76 m=80,81 o=100,77",
+cr:"h=32,66 n=40,74 p=60,84 a=32,60 b=26,66 c=34,60 d=28,66 k=80,66 l=92,86 m=82,66 o=94,86",
+mc:"h=20,40 n=28,46 p=66,60 a=28,66 b=28,86 c=31,66 d=31,86 k=54,72 l=70,80 m=84,73 o=102,86",
+bu:"h=40,52 n=44,58 p=70,68 a=44,74 b=42,88 c=46,74 d=44,88 k=78,72 l=66,90 m=79,73 o=68,90",
+jp:"h=60,8 n=60,16 p=60,46 a=55,8 b=52,0 c=65,8 d=68,0 k=58,62 l=56,78 m=62,62 o=64,78",
+h1:"a=48,40 b=56,48 c=72,40 d=64,48 k=70,56 l=68,72",
+h2:"a=48,40 b=56,48 c=72,40 d=64,48 m=50,56 o=52,72",
+ra:"a=46,42 b=54,50 c=74,36 d=80,46 k=72,64 l=62,76 m=50,72 o=36,88",
+rb:"a=74,42 b=66,50 c=46,36 d=40,46 k=70,72 l=84,88 m=50,64 o=58,76",
+wa:"a=54,42 b=52,54 c=66,40 d=68,50 k=62,70 l=70,90 m=58,70 o=48,90",
+wb:"a=66,42 b=68,54 c=54,40 d=52,50 k=62,70 l=48,90 m=58,70 o=70,90",
+ja:"a=46,40 b=40,54 c=74,40 d=80,54",
+jb:"h=60,8 n=60,16 p=60,46 a=46,34 b=40,48 c=74,34 d=80,48 k=58,64 l=56,84 m=62,64 o=64,84",
+da:"h=52,26 n=52,36 p=52,64 a=44,50 b=42,64 c=46,50 d=44,64 k=74,66 l=74,90 m=75,66 o=75,90",
+db:"h=52,38 n=52,48 p=52,76 a=38,60 b=42,64 c=40,60 d=44,64 k=76,76 l=74,90 m=77,76 o=75,90",
+pa:"h=60,24 n=60,32 p=60,62 a=54,18 b=52,4 c=66,18 d=68,4 k=59,76 l=58,90 m=61,76 o=60,90",
+pb:"h=60,6 n=60,14 p=60,44 a=48,22 b=52,4 c=72,22 d=68,4 k=59,60 l=58,74 m=61,60 o=60,74",
+ia:"h=26,60 n=34,56 p=64,68 a=34,46 b=34,36 c=37,46 d=37,36 k=82,74 l=100,80 m=83,75 o=101,81",
+ib:"h=26,44 n=34,40 p=64,56 a=44,50 b=34,36 c=46,51 d=37,36 k=82,64 l=100,72 m=83,65 o=101,73",
+ps:"h=58,34 n=56,42 p=46,64 a=72,48 b=86,50 c=74,49 d=88,51 k=62,70 l=54,90 m=74,62 o=96,64",
+cf:"h=60,8 n=60,16 p=60,46 a=53,32 b=50,46 c=67,32 d=70,46 k=57,66 l=56,84 m=63,66 o=64,84",
+// gym
+ba:"h=14,76 n=24,76 p=60,78 a=24,60 b=24,44 c=26,60 d=26,44 k=80,66 l=90,86 m=82,66 o=92,86",
+bb:"h=14,76 n=24,76 p=60,78 a=34,72 b=24,64 c=36,72 d=26,64 k=80,66 l=90,86 m=82,66 o=92,86",
+ca:"h=32,34 n=40,42 p=62,76 a=44,30 b=44,16 c=46,30 d=46,16 k=82,72 l=84,90 m=83,72 o=85,90",
+cb:"h=32,34 n=40,42 p=62,76 a=54,48 b=46,42 c=56,48 d=48,42 k=82,72 l=84,90 m=83,72 o=85,90",
+qa:"a=50,34 b=58,24 c=52,34 d=62,24",
+qb:"h=66,32 n=62,40 p=46,62 a=52,50 b=60,42 c=54,50 d=62,42 k=66,68 l=56,90 m=68,68 o=66,90",
+la:"h=20,46 n=28,54 p=40,74 a=34,66 b=40,74 c=36,66 d=42,74 k=60,56 l=80,38 m=62,57 o=82,39",
+lb:"h=20,46 n=28,54 p=40,74 a=34,66 b=40,74 c=36,66 d=42,74 k=56,52 l=62,70 m=58,53 o=64,71",
+ea:"h=50,32 n=50,40 p=50,66 a=44,52 b=46,64 c=47,52 d=49,64 k=74,66 l=76,90 m=75,66 o=77,90",
+eb:"h=50,32 n=50,40 p=50,66 a=44,52 b=46,64 c=47,52 d=49,64 k=74,66 l=98,66 m=75,66 o=99,66",
+fa:"h=14,84 n=24,84 p=56,84 a=14,84 b=6,86 c=16,85 d=8,87 k=78,84 l=100,86 m=79,85 o=101,87",
+fb:"h=14,84 n=24,84 p=56,84 a=14,84 b=6,86 c=16,85 d=8,87 k=78,84 l=80,62 m=79,85 o=81,63",
+za:"a=54,38 b=54,56 c=66,38 d=66,56",
+zb:"h=88,38 n=80,42 p=44,54 a=76,52 b=74,68 c=78,52 d=76,68 k=52,72 l=50,90 m=54,72 o=52,90",
+ha:"h=16,72 n=26,70 p=58,82 a=58,80 b=58,78 c=60,80 d=60,78 k=80,66 l=88,88 m=81,67 o=89,89",
+hb:"h=16,72 n=26,70 p=58,62 a=58,62 b=58,60 c=60,62 d=60,60 k=80,64 l=88,88 m=81,65 o=89,89",
+xa:"h=82,34 n=74,40 p=44,58 a=72,56 b=68,78 c=74,57 d=70,79 k=60,72 l=56,90 m=62,72 o=58,90",
+xb:"h=88,38 n=80,42 p=44,54 a=68,46 b=62,56 c=70,47 d=64,57 k=52,72 l=50,90 m=54,72 o=52,90",
+va:"h=56,34 n=56,42 p=56,68 a=50,22 b=46,6 c=62,22 d=66,6 k=76,66 l=76,90 m=77,66 o=77,90",
+vb:"h=56,34 n=56,42 p=56,68 a=44,46 b=48,40 c=68,46 d=64,40 k=76,66 l=76,90 m=77,66 o=77,90",
+oa:"a=52,38 b=56,26 c=68,38 d=64,26",
+ob:"a=56,16 b=56,4 c=64,16 d=64,4",
+ma:"a=50,40 b=48,54 c=70,40 d=72,54",
+mb:"a=44,26 b=30,26 c=76,26 d=90,26",
+na:"a=70,34 b=84,32 c=72,36 d=86,34",
+nb:"a=70,22 b=62,20 c=72,24 d=64,22",
+ua:"a=52,40 b=52,56 c=68,40 d=68,56",
+ub:"a=52,40 b=54,24 c=68,40 d=66,24",
+ta:"a=54,40 b=62,30 c=66,40 d=58,30",
+tb:"a=54,40 b=54,56 c=66,40 d=66,56"};
+var P={};for(var k in PS)P[k]=mk(PS[k]);
+
+// biblioteca: nombre, descripción, pose A, pose B, accesorio
+var X={
+sq:["Sentadilla","Cadera atrás y espalda recta. Sube empujando el suelo.","st","sq"],
+sd:["Sentadilla profunda","Baja lo que puedas sin dolor y sube despacio.","st","sq"],
+sl:["Sentadilla lenta","Baja en 3 segundos y sube en 1.","st","sq"],
+sr:["Sentadilla rápida","Baja y sube con ritmo y espalda recta.","st","sq"],
+sj:["Sentadilla con salto","Baja y salta con fuerza. Cae suave.","sq","jp"],
+sm:["Sentadilla con mochila","Abraza una mochila con peso y baja con la espalda recta.","st","sq"],
+lu:["Zancadas","Paso largo, rodilla trasera abajo sin tocar el suelo.","st","lg"],
+za:["Zancadas alternas","Alterna una pierna y otra sin pausa.","st","lg"],
+zl:["Zancada con apertura","Zancada larga y pecho arriba. Cambia de pierna.","st","lg"],
+zs:["Zancadas laterales","Paso amplio al lado y vuelve. Mejora el desplazamiento.","st","lg"],
+lj:["Zancadas explosivas","Empuja fuerte al subir y cambia de pierna.","lg","jp"],
+pt:["Sentadilla a una pierna","Baja sobre una pierna con la otra al frente. Apóyate en una pared si lo necesitas.","st","ps"],
+cf:["Elevación de talones","Sube de puntas lo más alto que puedas y baja despacio.","st","cf"],
+sa:["Salto de alcance","Salta con los brazos arriba y cae suave.","st","jp"],
+hk:["Rodillas arriba","Trota en el lugar subiendo las rodillas a la altura de la cadera.","h1","h2"],
+su:["Subidas a banca","Sube y baja de una banca alternando la pierna de arranque.","st","h1"],
+pu:["Flexiones","Cuerpo en línea. Baja el pecho con codos a 45° y empuja.","up","dn"],
+pur:["Flexiones de rodillas","Rodillas apoyadas y cuerpo en línea. Baja el pecho y empuja.","uk","dk"],
+fr:["Flexiones rápidas","A buen ritmo. En rodillas si lo necesitas.","up","dn"],
+pd:["Flexiones diamante","Manos juntas formando un rombo. Baja y empuja.","up","dn"],
+pi:["Flexiones inclinadas","Manos en una banca o mesa firme. Baja el pecho y empuja.","up","dn"],
+br:["Puente de glúteos","Sube la cadera apretando glúteos y baja con control.","li","bg"],
+pp:["Puente con pausa","Sube la cadera y sostén 2 segundos arriba.","li","bg"],
+pm:["Puente suave","Sube y baja la cadera despacio, sin arquear la espalda.","li","bg"],
+ll:["Elevación de piernas","Sube las piernas rectas hasta la vertical y baja sin tocar el suelo.","gd","gu"],
+sp:["Superman","Boca abajo, levanta brazos y piernas a la vez y sostén 2 segundos.","sa","sb"],
+cr:["Abdominales (crunch)","Sube el pecho hacia las rodillas con manos tras la cabeza. No jales el cuello.","li","cr"],
+pl:["Plancha","Cuerpo en línea. Aprieta abdomen y glúteos.","pl","p2"],
+mc:["Escaladores","En plancha, lleva las rodillas al pecho alternando rápido.","up","mc"],
+bu:["Burpees","Baja a plancha, vuelve de pie y salta. Hazlo a tu ritmo.","bu","jp"],
+jj:["Jumping jacks","Abre piernas y brazos a la vez. Aterriza suave.","st","op"],
+rn:["Trote suave","Trota a un ritmo en el que puedas hablar.","ra","rb"],
+wk:["Caminata rápida","Paso firme y brazos activos.","wa","wb"],
+rs:["Sprints cortos","Corre fuerte 10 a 15 segundos y camina para recuperar.","ra","rb"],
+jr:["Saltar la cuerda","Pasos pequeños y muñecas sueltas.","ja","jb"],
+es:["Estiramiento hacia arriba","Estírate como queriendo tocar el techo. Respira lento.","st","rc"],
+dp:["Fondos en silla o banca","Manos en el borde de una superficie firme. Baja los codos y empuja.","da","db"],
+ir:["Remo invertido","Bajo una barra baja o mesa firme, tira del pecho hacia arriba con el cuerpo recto.","ia","ib","hr"],
+dom:["Dominadas","Agarre firme. Tira hasta pasar la barbilla de la barra.","pa","pb","hb"],
+dm:["Dominadas asistidas","Usa banda o máquina de asistencia. Sube hasta pasar la barbilla.","pa","pb","hb"],
+bp:["Press de banca","Baja la barra al pecho con control y empuja. Pide asistencia con cargas altas.","ba","bb","bar"],
+ap:["Aperturas con mancuernas","Abre los brazos con codos algo flexionados y junta arriba.","ba","bb","db"],
+ic:["Press inclinado","En banco inclinado, empuja las mancuernas sin chocarlas.","ca","cb","db"],
+sqb:["Sentadilla con barra","Barra en la espalda alta. Baja con espalda recta hasta muslos paralelos.","qa","qb","bar"],
+lp:["Prensa de piernas","Baja hasta unos 90° en las rodillas sin despegar la espalda.","la","lb"],
+le:["Extensión de cuádriceps","Estira las piernas en la máquina y baja lento.","ea","eb"],
+lc:["Curl femoral","Flexiona las rodillas llevando el talón hacia el glúteo.","fa","fb"],
+rdl:["Peso muerto rumano","Cadera atrás y espalda neutra. Baja la barra pegada a las piernas.","za","zb","bar"],
+ht:["Hip thrust","Espalda apoyada en un banco. Sube la cadera con la barra y aprieta arriba.","ha","hb","bar"],
+dl:["Peso muerto","Barra pegada al cuerpo y espalda neutra. Empuja el suelo y estira la cadera.","xa","za","bar"],
+bo:["Remo con barra","Inclina el torso y tira de la barra al abdomen juntando escápulas.","zb","xb","bar"],
+rm:["Remo con mancuerna","Tira de la mancuerna hacia la cadera con la espalda recta.","zb","xb","db"],
+la:["Jalón al pecho","Tira de la barra a la parte alta del pecho, sin balancearte.","va","vb","bar"],
+oh:["Press militar","Empuja la barra sobre la cabeza sin arquear la espalda.","oa","ob","bar"],
+lr:["Elevaciones laterales","Sube las mancuernas a los lados hasta la altura de los hombros.","ma","mb","db"],
+fp:["Face pull","Tira de la cuerda hacia la cara con los codos altos.","na","nb"],
+cu:["Curl de bíceps","Codos pegados al cuerpo. Sube la mancuerna y baja despacio.","ua","ub","db"],
+tp:["Tríceps en polea","Codos fijos a los costados. Estira los brazos hacia abajo.","ta","tb"]};
+function ex(id,r){return[X[id][0],r,X[id][1],id]}
+function g(id,t){return[X[id][0],t,X[id][1],id]}
+function G(s){return s.split(" ")}
+
+var GOALS={
+"Subir de peso":{c:"#FFB020",s:"Ganar masa de forma saludable",m:"Gym",tips:["Come un poco más de lo que gastas, con comidas completas y 4 o 5 tiempos al día.","Pon proteína en cada comida: huevo, pollo, pescado, lentejas o yogur.","Entrena fuerza 3 o 4 veces por semana y duerme bien para que el músculo crezca.","Suma calorías buenas: avena, aguacate, frutos secos, arroz y papa."]},
+"Bajar de peso":{c:"#2DD4BF",s:"Perder grasa sin extremos",m:"Casa o parque",tips:["Busca un déficit pequeño y sostenible. No te saltes comidas ni hagas dietas extremas.","Llena la mitad del plato con verduras y elige proteína en cada comida.","Combina caminatas diarias con 2 o 3 rutinas de fuerza o HIIT por semana.","Toma agua y reduce bebidas azucaradas y ultraprocesados."]},
+"Crear un hábito":{c:"#A794FF",s:"Constancia antes que intensidad",m:"Calistenia",tips:["Empieza con algo tan fácil que no puedas fallar: 10 minutos al día.","Entrena siempre a la misma hora y en el mismo lugar.","Marca cada día cumplido en Progreso y cuida tu racha.","Sube la dificultad solo cuando lo básico ya sea automático."]}};
+
+var EXM={
+"Gym":{ic:"🏋️",s:"Con pesas y máquinas",ex:[g("bp","Pecho · tríceps"),g("ap","Pecho"),g("ic","Pecho superior"),g("sqb","Piernas · glúteos"),g("lp","Piernas"),g("le","Muslo frontal"),g("lc","Muslo posterior"),g("rdl","Femorales · glúteos"),g("ht","Glúteos"),g("cf","Pantorrillas"),g("dl","Espalda · piernas"),g("bo","Espalda"),g("rm","Espalda"),g("la","Espalda · bíceps"),g("dm","Espalda · bíceps"),g("oh","Hombros"),g("lr","Hombros"),g("fp","Hombro posterior"),g("cu","Brazos"),g("tp","Brazos")]},
+"Calistenia":{ic:"🤸",s:"Con tu propio peso",ex:[g("sq","Piernas"),g("pu","Pecho · tríceps"),g("pur","Pecho · principiantes"),g("pd","Tríceps"),g("pi","Pecho · principiantes"),g("br","Glúteos · core"),g("lu","Piernas"),g("lj","Potencia"),g("sj","Potencia"),g("pt","Piernas · equilibrio"),g("pl","Core"),g("ll","Abdomen bajo"),g("cr","Abdomen"),g("sp","Espalda baja"),g("mc","Core · cardio"),g("bu","Cuerpo completo"),g("dom","Espalda · bíceps"),g("ir","Espalda"),g("dp","Tríceps")]},
+"Casa o parque":{ic:"🌳",s:"Sin equipo, donde quieras",ex:[g("jj","Cardio"),g("rn","Cardio"),g("wk","Cardio"),g("rs","Cardio · potencia"),g("jr","Cardio"),g("hk","Cardio"),g("sq","Piernas"),g("sm","Piernas"),g("lu","Piernas"),g("zs","Piernas"),g("su","Piernas"),g("cf","Pantorrillas"),g("pl","Core"),g("cr","Abdomen"),g("mc","Core · cardio"),g("bu","Cuerpo completo"),g("pi","Pecho"),g("dp","Tríceps"),g("br","Glúteos"),g("sp","Espalda baja"),g("es","Movilidad")]}};
+
+// rutinas: ids, trabajo (s), descanso (s)
+var R={
+"Calistenia":{ic:"🌱",w:40,r:30,ids:G("sq pur br lu pl sj pu ll sp cr mc dp lj ir bu")},
+"HIIT":{ic:"🔥",w:30,r:20,ids:G("jj sj fr za mc bu hk sr lj jr sa pl cr rn pu")},
+"Fuerza":{ic:"💪",w:45,r:45,ids:G("sl pu pp lu pl pt dp ir sq pd br ll sp cf pi")},
+"Movilidad":{ic:"🧘",w:40,r:15,ids:G("es sd zl pm sp cf wk zs lu ll pl cr br pur es")},
+"Core":{ic:"🎯",w:30,r:20,ids:G("pl br ll cr mc sp pp pm pu fr hk bu pl ll cr")},
+"Fútbol":{ic:"⚽",w:40,r:20,
+bl:{Portero:"Reflejos, explosividad y movilidad para estiradas y salidas.",Defensa:"Fuerza de piernas, salto y resistencia para duelos y cierres.",Medio:"Resistencia y cambios de ritmo para recorrer todo el campo.",Delantero:"Potencia, arranques cortos y fuerza para el remate."},
+pos:{Portero:G("sj zs sa pl pp sq lj hk jr ll cr mc pu bu cf"),Defensa:G("lu sl br sa pl sq lj pt cf hk ll pp zs sr pu"),Medio:G("jj sr za sj pl hk rn jr mc bu lj zs cr ll br"),Delantero:G("sj lj jj pu sa rs mc bu pt hk fr pl zs sr cf")}}};
+function exs(ids,w){return ids.map(function(i){return ex(i,w+" s")})}
+
+var MP={
+"Subir de peso":{intro:"Come más seguido y con comidas completas, sin saltarte ningún tiempo. Sube las porciones poco a poco y acompaña con entrenamiento de fuerza.",m:[
+["Desayuno","7:30",["Avena con leche, plátano y mantequilla de maní","Huevos revueltos con aguacate y pan integral","Licuado de leche, avena, plátano y nueces"]],
+["Colación","10:30",["Yogur natural con granola y fruta","Sándwich de pollo o atún","Puñado de frutos secos y una fruta"]],
+["Comida","13:30",["Arroz, frijoles o lentejas, pollo y ensalada con aceite de oliva","Pasta integral con carne magra y verduras","Pescado con papas al horno y verduras"]],
+["Merienda","16:30",["Licuado de leche con avena y plátano","Pan integral con queso y aguacate","Hummus con pan pita"]],
+["Cena","20:00",["Tortilla de huevos con verduras y arroz","Pollo con puré de papa y brócoli","Sopa de lentejas con pan integral"]],
+["Antes de dormir","22:00",["Vaso de leche con avena","Yogur natural con nueces"]]],
+t:["Si te cuesta comer más, toma calorías líquidas: licuados de leche, avena y fruta.","Agrega una cucharada de aceite de oliva, aguacate o frutos secos a tus platos.","No te saltes comidas, aunque no tengas mucha hambre.","Sube el peso con paciencia: un avance lento y constante es más sano."]},
+"Bajar de peso":{intro:"Come en horarios regulares, con porciones moderadas y mucha verdura. No se trata de pasar hambre: se trata de comer bien y sostenerlo en el tiempo.",m:[
+["Desayuno","7:30",["Avena con fruta y canela, sin azúcar","Huevos con tomate y una tostada integral","Yogur natural con fruta"]],
+["Colación","10:30",["Una fruta","Zanahoria con hummus","Un puñado pequeño de almendras"]],
+["Comida","13:30",["Mitad del plato de verduras, una porción de proteína y un poco de arroz o papa","Ensalada grande con atún y garbanzos","Sopa de verduras con pollo"]],
+["Merienda","16:30",["Manzana con una cucharada de crema de maní","Yogur natural","Palomitas sin mantequilla"]],
+["Cena","19:30",["Sopa de verduras","Pescado al horno con verduras","Tortilla de espinacas con ensalada"]]],
+t:["Usa un plato mediano y come despacio. Para cuando tengas hambre real, para.","Toma agua antes de las comidas y reduce refrescos y jugos azucarados.","Deja los ultraprocesados y las frituras para ocasiones, no para todos los días.","Si tienes antecedentes de trastornos de la alimentación, habla primero con un profesional."]},
+"Crear un hábito":{intro:"No necesitas un plan estricto. Estas costumbres sencillas cuidan tu salud, y puedes sumarlas una a la vez.",t:[
+"Come frutas y verduras de varios colores todos los días.","Toma agua durante el día y lleva siempre una botella contigo.","Prefiere granos integrales: avena, arroz integral, pan integral.","Come legumbres (lentejas, frijoles, garbanzos) varias veces por semana.","Incluye pescado, huevo o carnes magras como fuente de proteína.","Cocina en casa cuando puedas y limita ultraprocesados y bebidas azucaradas.","Come sin pantallas y despacio, atento a tu hambre y saciedad.","Duerme entre 7 y 9 horas: ayuda a tu energía, tu ánimo y tu apetito."]}};
+
+var FOODS=[
+["Desayuno","Avena con fruta","Avena cocida con plátano y canela. Energía que dura toda la mañana.","Fibra"],
+["Desayuno","Huevos con tomate","Huevos revueltos con tomate y una tostada integral.","Proteína"],
+["Desayuno","Yogur con nueces","Yogur natural sin azúcar, nueces y un poco de miel.","Calcio"],
+["Comida","Lentejas con verduras","Lentejas guisadas con zanahoria y espinacas.","Hierro"],
+["Comida","Pollo a la plancha","Pechuga con ensalada de lechuga, pepino y aguacate.","Proteína"],
+["Comida","Arroz integral con atún","Arroz integral, atún, maíz y pimiento en una sola olla.","Omega 3"],
+["Cena","Sopa de verduras","Calabacín, puerro y zanahoria. Ligera y fácil de digerir.","Vitaminas"],
+["Cena","Pescado al horno","Filete de merluza con limón y papas al horno.","Proteína"],
+["Cena","Tortilla de espinacas","Dos huevos con espinacas y cebolla, con poco aceite.","Hierro"],
+["Snack","Manzana con crema de maní","Una manzana en rodajas con una cucharada de crema de maní.","Fibra"],
+["Snack","Zanahoria con hummus","Bastones de zanahoria con hummus de garbanzo.","Vitamina A"],
+["Snack","Puñado de almendras","Unas 15 almendras naturales, sin sal.","Grasas buenas"]];
+var TABS=[["inicio","🏠","Inicio"],["ejercicios","💪","Ejercicios"],["rutinas","⏱️","Rutinas"],["comidas","🍎","Comidas"],["progreso","📈","Progreso"],["perfil","👤","Perfil"]];
+var cur="inicio",em="",rc="Calistenia",rp="Portero",fc="Todas",LF=[],OF=[],GW=null,OB={name:"",goal:""};
+
+function getR(n){var f=R["Fútbol"],q=n.split("|"),r=q[1]?f:R[n];return{w:r.w,r:r.r,ex:exs(q[1]?f.pos[q[1]]:r.ids,r.w)}}
+
+// figuras animadas
+var SVG='<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M4 93H116" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><path class="r" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round"/><path class="p" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle r="7" fill="currentColor"/></svg>';
+function figEl(id,list){var x=X[id],d=document.createElement("div");d.className="figbox";d.innerHTML=SVG;var s=d.firstChild;s.p=s.querySelector(".p");s.r=s.querySelector(".r");s.c=s.querySelector("circle");list.push({s:s,a:P[x[2]],b:P[x[3]],pr:x[4]});return d}
+function draw(f,t){
+var q=f.a.map(function(v,i){var w=f.b[i];return[v[0]+(w[0]-v[0])*t,v[1]+(w[1]-v[1])*t]}),h=q[0],n=q[1],p=q[2],a=q[3],b=q[4],c=q[5],d=q[6],k=q[7],l=q[8],m=q[9],o=q[10];
+function L(){var s="";for(var i=0;i<arguments.length;i++)s+=(i?"L":"M")+arguments[i][0].toFixed(1)+" "+arguments[i][1].toFixed(1);return s}
+f.s.c.setAttribute("cx",h[0]);f.s.c.setAttribute("cy",h[1]);
+f.s.p.setAttribute("d",L(n,p)+L(n,a,b)+L(n,c,d)+L(p,k,l)+L(p,m,o));
+var r="",x=(b[0]+d[0])/2,y=(b[1]+d[1])/2;
+if(f.pr==="bar")r="M"+(x-16)+" "+y+"L"+(x+16)+" "+y;
+else if(f.pr==="db")r="M"+(b[0]-5)+" "+b[1]+"L"+(b[0]+5)+" "+b[1]+"M"+(d[0]-5)+" "+d[1]+"L"+(d[0]+5)+" "+d[1];
+else if(f.pr==="hb")r="M38 3L82 3";else if(f.pr==="hr")r="M20 36L48 36";
+f.s.r.setAttribute("d",r)}
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+function loop(ms){var t=RM?0:(1-Math.cos(ms/450))/2;LF.concat(OF).forEach(function(f){if(f.s.isConnected&&f.s.getClientRects().length)draw(f,t)});requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+function menu(open){var o=open===undefined?!$("dr").classList.contains("open"):open;$("dr").classList.toggle("open",o);$("bk").hidden=!o}
+function show(v){cur=v;menu(false);render();window.scrollTo(0,0)}
+function render(){
+S.cnt=S.cnt||{};if(!S.reg){regScreen();return}
+$("ob").hidden=true;
+TABS.forEach(function(t){$("v-"+t[0]).hidden=t[0]!==cur});
+$("dr").innerHTML='<span class="brand">PSOE</span>'+TABS.map(function(t){return '<button data-a="go" data-v="'+t[0]+'"'+(t[0]===cur?' aria-current="page"':'')+'><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("");
+LF=[];
+({inicio:rInicio,ejercicios:rEj,rutinas:rRutinas,comidas:rNutri,progreso:rProg,perfil:rPerfil})[cur]();hdr()}
+function chips(list,sel,act){return '<div class="chips">'+list.map(function(c){return '<button data-a="'+act+'" data-v="'+c+'" aria-pressed="'+(c===sel)+'">'+c+'</button>'}).join("")+'</div>'}
+function addFigs(root,items){root.querySelectorAll(".fb").forEach(function(el){el.appendChild(figEl(items[+el.dataset.i][3],LF))})}
+function cards(items){return items.map(function(e,i){return '<div class="card"><div class="fb" data-i="'+i+'"></div><span class="tag">'+e[1]+'</span><h3>'+e[0]+'</h3><p>'+e[2]+'</p></div>'}).join("")}
+function goalBtns(sel,act){return Object.keys(GOALS).map(function(k){return '<button class="goal" style="background:'+GOALS[k].c+'" data-a="'+act+'" data-v="'+k+'" aria-pressed="'+(k===sel)+'"><b>'+k+'</b>'+GOALS[k].s+'</button>'}).join("")}
+
+function regScreen(){
+$("ob").hidden=false;
+$("ob").innerHTML='<div class="gbox" style="text-align:left"><span class="brand" style="display:block">PSOE</span><h2 style="margin-top:14px">Crea tu perfil</h2><p class="lead">Solo toma un minuto. Tus datos se guardan en este dispositivo.</p><label for="obn">Tu nombre</label><input id="obn" type="text" maxlength="24" autocomplete="given-name" placeholder="Cómo quieres que te llame" value="'+esc(OB.name)+'"><label>¿Cuál es tu meta?</label>'+goalBtns(OB.goal,"pick")+'<p class="err" id="err" role="alert"></p><button class="btn" data-a="reg">Crear mi perfil</button></div>'}
+
+function rInicio(){
+var g=GOALS[S.goal],w=S.water[key()]||0,L=["Calistenia","HIIT","Fuerza","Movilidad","Core"],rn=L[new Date().getDay()%5],r=R[rn];
+$("v-inicio").innerHTML='<h2>Hola, '+esc(S.name)+'</h2><p class="lead">Tu meta: '+esc(S.goal)+'.</p>'+
+'<div class="card"><h3>Tu plan</h3>'+g.tips.map(function(t){return '<div class="tip"><i></i><span>'+t+'</span></div>'}).join("")+'<button class="btn" data-a="toej" data-v="'+g.m+'">Ver ejercicios: '+g.m+'</button><button class="btn ghost" style="width:100%;margin-top:12px" data-a="go" data-v="comidas">Ver mi alimentación</button></div>'+
+'<div class="stats"><div><b>'+streak()+'</b><span>Racha (días)</span></div><div><b>'+(S.count||0)+'</b><span>Entrenos</span></div><div><b>'+w+'/8</b><span>Vasos hoy</span></div></div>'+
+'<div class="card"><h3>Hoy: '+r.ic+' '+rn+'</h3><p>'+r.ids.length+' ejercicios · trabajo '+r.w+' s · descanso '+r.r+' s</p><button class="btn" data-a="start" data-v="'+rn+'">▶ Empezar ahora</button></div>'+
+'<div class="tiles"><button class="goal" style="background:#FFB020" data-a="go" data-v="ejercicios"><span>💪</span><b>Ejercicios</b></button><button class="goal" style="background:#A794FF" data-a="go" data-v="rutinas"><span>⏱️</span><b>Rutinas</b></button><button class="goal" style="background:#2DD4BF" data-a="go" data-v="comidas"><span>🍎</span><b>Comidas</b></button><button class="goal" style="background:#FF8A8A" data-a="go" data-v="progreso"><span>📈</span><b>Progreso</b></button></div>'}
+
+function rEj(){
+var h='<h2>Ejercicios</h2>';
+if(!em){$("v-ejercicios").innerHTML=h+'<p class="lead">¿Cómo quieres entrenar?</p>'+Object.keys(EXM).map(function(k,i){return '<button class="goal" style="background:'+["#FFB020","#A794FF","#2DD4BF"][i]+'" data-a="em" data-v="'+k+'"><b>'+EXM[k].ic+' '+k+'</b>'+EXM[k].s+' · '+EXM[k].ex.length+' ejercicios</button>'}).join("");return}
+var m=EXM[em];
+$("v-ejercicios").innerHTML=h+'<p class="lead">'+m.s+'</p>'+chips(Object.keys(EXM),em,"em")+(em==="Gym"?'<p class="note" style="margin:0 0 18px">Empieza con poco peso y aprende la técnica. Si puedes, pide ayuda a un entrenador.</p>':'')+cards(m.ex)+'<button class="link" data-a="em" data-v="">‹ Volver a las opciones</button>';
+addFigs($("v-ejercicios"),m.ex)}
+
+function rRutinas(){
+var fut=rc==="Fútbol",r=R[rc],ex=exs(fut?r.pos[rp]:r.ids,r.w),nm=fut?"Fútbol|"+rp:rc;
+$("v-rutinas").innerHTML='<h2>Rutinas</h2><p class="lead">Entrena con guía paso a paso.</p>'+chips(Object.keys(R),rc,"rc")+(fut?chips(Object.keys(r.pos),rp,"rp"):"")+
+'<div class="card"><h3>'+r.ic+' '+rc+(fut?" · "+rp:"")+'</h3><p>'+(fut?r.bl[rp]+" ":"")+ex.length+' ejercicios · trabajo '+r.w+' s · descanso '+r.r+' s (unos '+Math.round(ex.length*(r.w+r.r)/60)+' min)</p><button class="btn" data-a="start" data-v="'+nm+'">▶ Iniciar entrenamiento guiado</button></div>'+cards(ex);
+addFigs($("v-rutinas"),ex)}
+
+function rNutri(){
+var p=MP[S.goal],h='<h2>Comidas</h2><p class="lead">Tu alimentación según tu meta: '+esc(S.goal)+'.</p><div class="card"><h3>'+(p.m?"Tu rutina de alimentación":"Recomendaciones para tu salud")+'</h3><p>'+p.intro+'</p>';
+if(p.m)h+=p.m.map(function(m){return '<div class="meal"><h3>'+m[0]+'<span>'+m[1]+'</span></h3><ul>'+m[2].map(function(o){return '<li>'+o+'</li>'}).join("")+'</ul></div>'}).join("")+'<p class="note" style="margin-top:6px">Elige una opción por tiempo de comida y alterna a lo largo de la semana.</p>';
+h+='</div><div class="card"><h3>'+(p.m?"Consejos":"Buenas costumbres")+'</h3>'+p.t.map(function(t){return '<div class="tip"><i></i><span>'+t+'</span></div>'}).join("")+'<p class="note" style="margin-top:10px">Es una guía general: no calcula calorías ni sustituye a un nutricionista o médico.</p></div>'+
+'<h3 style="margin:26px 0 12px;font-size:1.8rem">Más ideas de comidas</h3>'+chips(["Todas","Desayuno","Comida","Cena","Snack"],fc,"fc")+
+FOODS.filter(function(f){return fc==="Todas"||f[0]===fc}).map(function(f){return '<div class="card"><span class="tag">'+f[3]+'</span><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div>'}).join("");
+$("v-comidas").innerHTML=h}
+
+function rProg(){
+var d=new Date(),dow=(d.getDay()+6)%7,L=["L","M","X","J","V","S","D"],ks=[],wk="",w=S.water[key()]||0,gl="";
+L.forEach(function(l,i){var x=new Date();x.setDate(d.getDate()-dow+i);var k=key(x),on=S.log.indexOf(k)>=0;ks.push(k);
+wk+='<div class="'+(on?"d ":"")+(i===dow?"t":"")+'"><span>'+l+'</span><i>'+(on?"✓":"")+'</i></div>'});
+for(var i=1;i<=8;i++)gl+='<button data-a="water" data-v="'+i+'" aria-label="Vaso '+i+'" aria-pressed="'+(i<=w)+'"></button>';
+var hab=["Comida sana","Dormir 7 h"].map(function(h,j){return '<tr><td>'+h+'</td>'+ks.map(function(k){var id=k+"|"+j;return '<td><input type="checkbox" data-h="'+id+'" aria-label="'+h+'"'+(S.habits[id]?" checked":"")+'></td>'}).join("")+'</tr>'}).join("");
+$("v-progreso").innerHTML='<h2>Progreso</h2><p class="lead">Tu semana de un vistazo.</p><div class="card"><h3>Entrenamientos</h3><div class="week">'+wk+'</div></div><div class="card"><h3>Agua de hoy</h3><p>'+w+' de 8 vasos</p><div class="glasses">'+gl+'</div></div>'+cnts()+'<div class="card"><h3>Hábitos</h3><table><tr><td></td>'+L.map(function(l){return '<td class="note">'+l+'</td>'}).join("")+'</tr>'+hab+'</table></div>'}
+
+function rPerfil(){
+$("v-perfil").innerHTML='<h2>Perfil</h2><p class="lead">Nivel: '+level()+' · '+(S.count||0)+' entrenamientos completados.</p><div class="card"><label for="nm">Tu nombre</label><input id="nm" type="text" maxlength="24" value="'+esc(S.name)+'"><label>Tu meta</label>'+goalBtns(S.goal,"goal")+'</div>'+
+'<div class="card"><h3>Calculadora IMC</h3><p style="margin-bottom:12px">Referencia general para adultos.</p><label for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" min="1"><label for="alt">Estatura (cm)</label><input id="alt" type="number" inputmode="decimal" min="1"><button class="btn" style="margin-top:0" data-a="calc">Calcular</button><p id="res" style="margin-top:12px;color:var(--ink)" aria-live="polite"></p></div>'+
+'<p class="note">PSOE ofrece ideas generales de bienestar y no sustituye el consejo de un médico o nutricionista. Si tienes una condición de salud, consúltalo antes de cambiar tu dieta o tu actividad física.</p><button class="link" data-a="reset">Borrar mi perfil y mis datos</button>'}
+function calc(){var p=parseFloat($("peso").value),a=parseFloat($("alt").value)/100,r=$("res");
+if(!(p>0)||!(a>0)){r.textContent="Escribe tu peso en kg y tu estatura en cm.";return}
+var i=p/(a*a);r.innerHTML="Tu IMC es <b>"+i.toFixed(1)+"</b>, "+(i<18.5?"por debajo del":i<25?"dentro del":i<30?"por encima del":"muy por encima del")+" rango habitual para adultos. Consulta a un profesional para una valoración completa."}
+
+// entrenamiento guiado
+function total(){return GW.r.ex.length*GW.rounds}
+function startG(n){var r=getR(n);GW={r:r,step:0,ph:"work",left:r.w,pause:false,done:false,rounds:r.ex.length>9?1:2,sig:""};
+$("ov").hidden=false;
+$("ov").innerHTML='<div class="gbox"><p id="gr" class="lead" style="margin-bottom:10px"></p><div id="gf"></div><h2 id="gn" style="margin-top:6px"></h2><div class="clock" id="gt"></div><p id="gp" class="lead"></p><div class="row"><button class="btn ghost" id="gpb" data-a="pause">Pausar</button><button class="btn ghost" data-a="skip">Saltar</button><button class="btn ghost" data-a="quit">Salir</button></div></div>';
+drawG();GW.t=setInterval(function(){if(GW.pause)return;GW.left--;if(GW.left<=0)adv();drawG()},1000)}
+function adv(){
+if(GW.ph==="work"){if(GW.step>=total()-1){fin();return}GW.ph="rest";GW.left=GW.r.r}else{GW.step++;GW.ph="work";GW.left=GW.r.w}
+try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}}
+function fin(){clearInterval(GW.t);GW.done=true;var k=key();if(S.log.indexOf(k)<0)S.log.push(k);S.count=(S.count||0)+1;S.cnt=S.cnt||{};S.cnt[k]=S.cnt[k]||{};S.cnt[k].ser=(S.cnt[k].ser||0)+total();save()}
+function drawG(){
+if(GW.done){OF=[];$("ov").innerHTML='<div class="gbox"><h2 style="font-size:3.4rem">¡Completo! 🎉</h2><p class="lead">Llevas una racha de '+streak()+' día(s). Buen trabajo.</p><button class="btn" data-a="close">Terminar</button></div>';hdr();return}
+var n=GW.r.ex.length,rest=GW.ph==="rest",e=GW.r.ex[(rest?GW.step+1:GW.step)%n],s=Math.floor(GW.left/60)+":"+("0"+GW.left%60).slice(-2);
+$("gr").textContent=(GW.rounds>1?"Ronda "+(Math.floor(GW.step/n)+1)+" de "+GW.rounds+" · ":"")+"Ejercicio "+(GW.step%n+1)+" de "+n;
+$("gn").textContent=rest?"Descansa":e[0];$("gt").textContent=s;$("gp").textContent=rest?"Sigue: "+e[0]:e[2];
+if(GW.sig!==GW.step+GW.ph){GW.sig=GW.step+GW.ph;OF=[];var f=$("gf");f.innerHTML="";var el=figEl(e[3],OF);el.className="figbox big";f.appendChild(el)}}
+
+// contadores
+function wkKeys(){var d=new Date(),dow=(d.getDay()+6)%7,r=[];for(var i=0;i<7;i++){var x=new Date();x.setDate(d.getDate()-dow+i);r.push(key(x))}return r}
+var CN=[["cal","Calorías consumidas","kcal",[-100,100,250]],["pas","Pasos","pasos",[-500,500,1000]],["rep","Repeticiones","reps",[-1,1,10]],["ser","Series completadas","series",[-1,1,5]]];
+function cnts(){
+var c=S.cnt[key()]||{},wk=wkKeys();
+return '<div class="card"><h3>Contadores de hoy</h3>'+CN.map(function(d){var sem=wk.reduce(function(t,k){return t+((S.cnt[k]||{})[d[0]]||0)},0);
+return '<div class="cn"><div><b>'+(c[d[0]]||0).toLocaleString("es")+'</b> <span class="note">'+d[2]+'</span><br>'+d[1]+'<br><span class="note">Esta semana: '+sem.toLocaleString("es")+'</span></div><div class="btns">'+d[3].map(function(n){return '<button data-a="cnt" data-v="'+d[0]+'|'+n+'" aria-label="'+d[1]+' '+(n>0?"más ":"menos ")+Math.abs(n)+'">'+(n>0?"+":"−")+Math.abs(n)+'</button>'}).join("")+'</div></div>'}).join("")+'<button class="link" data-a="cntr">Reiniciar contadores de hoy</button></div>'}
+
+document.addEventListener("click",function(ev){var t=ev.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=t.dataset.v;
+if(a==="menu")menu();
+else if(a==="go")show(v);
+else if(a==="pick"){OB.goal=v;document.querySelectorAll("#ob .goal").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===v)})}
+else if(a==="reg"){var n=OB.name.trim();if(!n){$("err").textContent="Escribe tu nombre para continuar.";return}if(!OB.goal){$("err").textContent="Elige una meta para continuar.";return}
+S.reg=true;S.name=n;S.goal=OB.goal;save();cur="inicio";render();window.scrollTo(0,0)}
+else if(a==="goal"){S.goal=v;save();render()}
+else if(a==="toej"){em=v;show("ejercicios")}
+else if(a==="em"){em=v;render();window.scrollTo(0,0)}
+else if(a==="rc"){rc=v;render()}
+else if(a==="rp"){rp=v;render()}
+else if(a==="fc"){fc=v;render()}
+else if(a==="start")startG(v);
+else if(a==="water"){var k=key(),n2=+v;S.water[k]=(S.water[k]===n2)?n2-1:n2;save();render()}
+else if(a==="pause"){GW.pause=!GW.pause;t.textContent=GW.pause?"Seguir":"Pausar"}
+else if(a==="skip"){adv();drawG()}
+else if(a==="quit"||a==="close"){if(GW)clearInterval(GW.t);OF=[];$("ov").hidden=true;render()}
+else if(a==="calc")calc();
+else if(a==="cntr"){if(confirm("¿Reiniciar los contadores de hoy?")){S.cnt[key()]={};save();render()}}
+else if(a==="cnt"){var q=v.split("|"),dk=key();S.cnt[dk]=S.cnt[dk]||{};S.cnt[dk][q[0]]=Math.max(0,(S.cnt[dk][q[0]]||0)+(+q[1]));save();render()}
+else if(a==="reset"){if(confirm("¿Borrar tu perfil y todos tus datos de PSOE?")){S={reg:false,name:"",goal:"",log:[],water:{},habits:{},count:0};OB={name:"",goal:""};save();render()}}});
+document.addEventListener("change",function(ev){var t=ev.target;if(t.dataset.h){S.habits[t.dataset.h]=t.checked;save()}});
+document.addEventListener("input",function(ev){var i=ev.target.id;if(i==="nm"){S.name=ev.target.value.slice(0,24);save()}else if(i==="obn")OB.name=ev.target.value});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")menu(false)});
+render();
+</script>
+</body>
+</html>
